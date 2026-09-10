@@ -37,7 +37,7 @@ void player_move(char *spaces,char player){
         cout<<"Enter the spot to place the marker(1-9): ";
         cin>>number;
         number--;
-        if(spaces[number]==' '){
+        if(number>=0 && number <=8 && spaces[number]==' '){
             spaces[number]=player;
             break;
         }
