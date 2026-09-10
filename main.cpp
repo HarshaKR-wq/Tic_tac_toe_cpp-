@@ -1,5 +1,5 @@
 #include <iostream>
-#include <ctime>
+#include <random>
 using namespace std;
 
 void draw_board(char *spaces);
@@ -15,6 +15,7 @@ int main() {
     draw_board(spaces);
     while(running){
         player_move(spaces,player);
+        computer_move(spaces,computer);
         draw_board(spaces);
     }
     
@@ -45,7 +46,17 @@ void player_move(char *spaces,char player){
     }while(!number>0 || !number<8);
 }
 void computer_move(char *spaces,char computer){
-
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> distrib(0,8);
+    bool running=true;
+    while(running){
+        int number=distrib(gen);
+        if(spaces[number]==' '){
+            spaces[number]=computer;
+            break;
+        }
+    }
 }
 bool check_winner(char *spaces,char player,char computer){
     return 0;
